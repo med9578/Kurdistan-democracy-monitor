@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kurdistan Democracy Monitor</title>
+<meta name="claude:search" content="A monitor of democracy and democratic values across Kurdistan. It rates six governing authorities on expression, assembly, association, elections, rule of law and women's and minority rights, on a five-step scale from open to closed, and lists documented incidents on a latitude and longitude plot. Stark black-and-white brutalist layout with flat colour blocks; similar to a civic space monitor or democracy index. Available in Kurmanji, Sorani, Turkish and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Vazirmatn:wght@400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--blue:light-dark(#0026ff,#7d93ff);--grey:light-dark(#e6e6e6,#2b2b2b);--muted:light-dark(#4d4d4d,#b3b3b3);
+--r0:#00c46a;--r1:#ffe500;--r2:#ff8a00;--r3:#ff2a1a;--r4:var(--ink);--b:4px solid var(--ink);--f:"Archivo",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:lang(ckb){--f:"Vazirmatn","Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f);overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+button,select{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{border-bottom:var(--b)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{font-weight:850;font-stretch:115%;font-size:19px;color:var(--ink);text-decoration:none;line-height:1.1}
+.langs{display:flex;border:var(--b)}
+.langs button{border:0;border-inline-start:var(--b);background:var(--bg);padding:6px 12px;min-height:44px;font-weight:700;cursor:pointer}
+.langs button:first-child{border-inline-start:0}
+.langs button[lang=ckb]{font-family:"Vazirmatn",sans-serif}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{background:var(--blue);color:#fff;font-weight:600;font-size:15px}
+.note .wrap{padding-block:10px}
+
+h1{font-size:clamp(40px,8.4vw,116px);line-height:.94;font-weight:900;font-stretch:125%;letter-spacing:-.025em;margin:44px 0 22px;max-width:13ch}
+h2{font-size:clamp(30px,5vw,60px);line-height:1;font-weight:900;font-stretch:118%;letter-spacing:-.02em;margin:0 0 20px}
+h3{font-size:21px;font-weight:800;font-stretch:110%;margin:0 0 10px}
+:root:lang(ckb) :is(h1,h2,h3){font-stretch:100%;letter-spacing:0;line-height:1.3}
+.lede{max-width:60ch;font-size:19px;margin:0 0 6px}
+.upd{color:var(--muted);font-size:15px;margin:0 0 36px}
+section{padding-block:56px;border-top:var(--b)}
+
+/* scoreboard */
+.board{border:var(--b)}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) repeat(6,minmax(0,.74fr)) minmax(0,.95fr) minmax(0,.55fr);border-top:var(--b);color:var(--ink);text-decoration:none}
+.row>*{padding:14px;border-inline-start:var(--b);display:flex;align-items:center}
+.row>:first-child{border-inline-start:0}
+.head{border-top:0;font-size:13px;font-weight:700;line-height:1.2}
+.head>*{align-items:flex-end;padding:10px 8px;font-size:12.5px}
+a.row:hover .nm{color:var(--blue);text-decoration:underline;text-decoration-thickness:3px}
+a.row:focus-visible{outline-offset:-4px}
+.nm{font-weight:800;font-stretch:108%;font-size:clamp(18px,1.9vw,25px);line-height:1.1}
+.ov{font-weight:900;font-stretch:112%;font-size:clamp(18px,1.75vw,27px);line-height:1;letter-spacing:-.01em}
+:root:lang(ckb) .ov{font-stretch:100%;letter-spacing:0}
+.vc{padding:6px!important}
+.vc i{display:block;width:100%;height:100%;min-height:48px}
+.tr,.nr{font-size:15px;font-weight:600}
+.nr{justify-content:flex-end;font-variant-numeric:tabular-nums;font-size:20px;font-weight:800}
+.c0{background:var(--r0);color:#000}.c1{background:var(--r1);color:#000}.c2{background:var(--r2);color:#000}.c3{background:var(--r3);color:#000}.c4{background:var(--r4);color:var(--bg)}
+.vlabels{display:none}
+
+/* scale */
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:var(--b)}
+.scale div{border-inline-start:var(--b);padding:0 0 18px}
+.scale div:first-child{border-inline-start:0}
+.scale i{display:block;height:44px;border-bottom:var(--b);margin-bottom:14px}
+.scale b{display:block;padding:0 14px;font-size:22px;font-weight:900;font-stretch:118%}
+.scale p{margin:6px 0 0;padding:0 14px;font-size:15px;line-height:1.45}
+
+/* incidents */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;border:var(--b)}
+.chips button{border:0;border-inline-start:var(--b);background:var(--bg);padding:6px 12px;min-height:44px;font-size:15px;font-weight:700;cursor:pointer}
+.chips button:first-child{border-inline-start:0}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{border:var(--b);background:var(--bg);min-height:44px;padding:6px 10px;font-size:16px;font-weight:700;border-radius:0}
+.count{font-weight:700;font-size:15px}
+.clear{border:0;background:none;color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700;cursor:pointer;min-height:44px;padding:0 4px}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;border:var(--b)}
+.plot{border-inline-end:var(--b);padding:12px;align-self:start;position:sticky;top:0;background:var(--bg)}
+.plot svg{display:block;width:100%;height:auto;direction:ltr}
+.plot p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.plot .g{stroke:var(--grey);stroke-width:1}
+.plot .gl{fill:var(--muted);font:500 11px var(--f)}
+.plot .pl{fill:var(--ink);font:600 13px var(--f)}
+.plot rect.pt{fill:var(--ink);cursor:pointer}
+.plot rect.pt:hover,.plot rect.pt.sel{fill:var(--blue)}
+.list{max-height:760px;overflow-y:auto}
+.rec{border-bottom:var(--b)}
+.rec:last-child{border-bottom:0}
+.rec summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:14px 16px;min-height:44px}
+.rec summary::-webkit-details-marker{display:none}
+.rec summary:hover .k{text-decoration:underline;text-decoration-thickness:2px}
+.rec[open] summary,.rec.sel summary{background:var(--ink);color:var(--bg)}
+.rec .d{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;grid-row:span 2;padding-top:2px}
+.rec .k{font-weight:800;font-size:17px;line-height:1.25}
+.rec .m{font-size:14px;color:inherit;opacity:.8}
+.rec .body{padding:14px 16px 18px}
+.rec .body p{margin:0 0 10px;max-width:62ch}
+.rec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 10px;font-size:15px}
+.rec dt{font-weight:700}.rec dd{margin:0}
+.src{font-size:14px;color:var(--muted)}
+.empty{padding:24px 16px;font-weight:600}
+
+/* authority view */
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:700}
+.verdict{border:var(--b);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:36px}
+.verdict .big{padding:28px 24px;font-weight:900;font-stretch:125%;font-size:clamp(40px,5.2vw,80px);line-height:.95;letter-spacing:-.02em;border-inline-end:var(--b)}
+:root:lang(ckb) .verdict .big{font-stretch:100%;letter-spacing:0;line-height:1.2}
+.verdict .why{padding:24px}
+.verdict .why p{margin:0 0 10px;font-size:18px;max-width:52ch}
+.tag{display:inline-block;border:3px solid currentColor;padding:2px 8px;font-size:14px;font-weight:800;margin-top:14px}
+.vals{border:var(--b);margin-bottom:56px}
+.val{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,.9fr);border-top:var(--b);align-items:stretch}
+.val:first-child{border-top:0}
+.val>*{padding:14px;display:flex;align-items:center}
+.val>:not(:first-child){border-inline-start:var(--b)}
+.val .vn{font-weight:800;font-size:18px}
+.steps{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.steps i{display:block;height:34px}.steps .o{background:var(--grey)}
+.val .vw{font-weight:900;font-stretch:115%;font-size:19px}
+
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:var(--b)}
+.method p{margin:0;padding:20px;border-inline-start:var(--b)}
+.method p:first-child{border-inline-start:0}
+footer{border-top:var(--b);padding-block:24px;font-weight:700}
+
+@media (max-width:900px){
+  .row{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .row>*{border-inline-start:0;border-top:2px solid var(--ink)}
+  .row .nm{grid-column:1/-1;border-top:0}
+  .row .ov{grid-column:1/-1}
+  .row .vc i{min-height:28px}
+  .row .vc+.vc{border-inline-start:2px solid var(--ink)}
+  .row .tr{grid-column:1/5}.row .nr{grid-column:5/-1}
+  .head{display:none}
+  .vlabels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:var(--b);border-bottom:0;font-size:12px;font-weight:700;line-height:1.15}
+  .vlabels span{padding:8px 6px;border-inline-start:2px solid var(--ink)}
+  .vlabels span:first-child{border-inline-start:0}
+  .scale{grid-template-columns:minmax(0,1fr)}
+  .scale div{border-inline-start:0;border-top:var(--b);display:grid;grid-template-columns:56px minmax(0,1fr);padding:0}
+  .scale div:first-child{border-top:0}
+  .scale i{height:auto;border-bottom:0;border-inline-end:var(--b);margin:0;grid-row:span 2}
+  .scale b{padding:12px 14px 0}.scale p{padding:0 14px 12px}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .plot{position:static;border-inline-end:0;border-bottom:var(--b)}
+  .list{max-height:none}
+  .verdict{grid-template-columns:minmax(0,1fr)}
+  .verdict .big{border-inline-end:0;border-bottom:var(--b)}
+  .val{grid-template-columns:minmax(0,1fr) auto}
+  .val .vn{grid-column:1/-1}
+  .val .steps{border-inline-start:0!important;border-top:2px solid var(--ink)}
+  .val .vw{border-top:2px solid var(--ink)}
+  .method{grid-template-columns:minmax(0,1fr)}
+  .method p{border-inline-start:0;border-top:var(--b)}
+  .method p:first-child{border-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" id="brand">Kurdistan Democracy Monitor</a>
+  <div class="langs" role="group" aria-label="Language" id="langs"></div>
+</div></header>
+<div class="note"><div class="wrap" id="note">Sample data. Ratings and records on this page are placeholders for testing the design, not Justice Now assessments.</div></div>
+<main id="main"><div class="wrap"><h1>How free is life under each authority in Kurdistan?</h1></div></main>
+<footer><div class="wrap" id="foot">A Justice Now project.</div></footer>
+
+<script>
+{
+const LANGS=[["ku","Kurmancî"],["ckb","سۆرانی"],["tr","Türkçe"],["en","English"]];
+const L={
+title:{en:"Kurdistan Democracy Monitor",ku:"Çavdêriya Demokrasiyê ya Kurdistanê",ckb:"چاودێریی دیموکراسیی کوردستان",tr:"Kürdistan Demokrasi İzleyicisi"},
+q:{en:"How free is life under each authority in Kurdistan?",ku:"Jiyana li bin her desthilatê li Kurdistanê çiqas azad e?",ckb:"ژیان لە ژێر هەر دەسەڵاتێکدا لە کوردستان چەند ئازادە؟",tr:"Kürdistan'da her yönetimin altında yaşam ne kadar özgür?"},
+lede:{en:"Six authorities govern parts of Kurdistan. We rate each one on six democratic values, from open to closed, and keep the record of what they did.",ku:"Şeş desthilat beşên Kurdistanê birêve dibin. Em her yekê li ser şeş nirxên demokratîk, ji vekirî heta girtî, dinirxînin û tomara kirinên wan diparêzin.",ckb:"شەش دەسەڵات بەشەکانی کوردستان بەڕێوە دەبەن. هەر یەکێکیان لەسەر شەش بەهای دیموکراتی، لە کراوەوە تا داخراو، هەڵدەسەنگێنین و تۆماری کارەکانیان دەپارێزین.",tr:"Kürdistan'ın parçalarını altı yönetim idare ediyor. Her birini altı demokratik değer üzerinden, açıktan kapalıya kadar derecelendiriyor ve yaptıklarının kaydını tutuyoruz."},
+note:{en:"Sample data. Ratings and records on this page are placeholders for testing the design, not Justice Now assessments.",ku:"Daneyên nimûne. Nirxandin û tomarên vê rûpelê ji bo ceribandina sêwiranê ne, ne nirxandinên Justice Now in.",ckb:"داتای نموونە. هەڵسەنگاندن و تۆمارەکانی ئەم پەڕەیە بۆ تاقیکردنەوەی دیزاینن، هەڵسەنگاندنی Justice Now نین.",tr:"Örnek veri. Bu sayfadaki derecelendirmeler ve kayıtlar tasarımı denemek içindir, Justice Now değerlendirmesi değildir."},
+upd:{en:"Updated December 2026",ku:"Nûkirin: Kanûna Pêşîn 2026",ckb:"نوێکراوەتەوە: کانوونی یەکەمی 2026",tr:"Güncellendi: Aralık 2026"},
+cAuth:{en:"Authority",ku:"Desthilat",ckb:"دەسەڵات",tr:"Yönetim"},
+cOv:{en:"Overall",ku:"Giştî",ckb:"گشتی",tr:"Genel"},
+cTr:{en:"Since 2025",ku:"Ji 2025an ve",ckb:"لە 2025ەوە",tr:"2025'ten beri"},
+cRec:{en:"Records",ku:"Tomar",ckb:"تۆمار",tr:"Kayıt"},
+worse:{en:"Worse",ku:"Xirabtir",ckb:"خراپتر",tr:"Kötüleşti"},
+same:{en:"No change",ku:"Wekhev",ckb:"بێ گۆڕان",tr:"Değişmedi"},
+better:{en:"Better",ku:"Baştir",ckb:"باشتر",tr:"İyileşti"},
+scaleH:{en:"What the ratings mean",ku:"Wateya nirxandinan",ckb:"مانای هەڵسەنگاندنەکان",tr:"Derecelerin anlamı"},
+recH:{en:"Documented incidents",ku:"Bûyerên belgekirî",ckb:"ڕووداوە بەڵگەدارکراوەکان",tr:"Belgelenmiş olaylar"},
+allV:{en:"All values",ku:"Hemû nirx",ckb:"هەموو بەهاکان",tr:"Tüm değerler"},
+allA:{en:"All authorities",ku:"Hemû desthilat",ckb:"هەموو دەسەڵاتەکان",tr:"Tüm yönetimler"},
+allY:{en:"All years",ku:"Hemû sal",ckb:"هەموو ساڵەکان",tr:"Tüm yıllar"},
+fA:{en:"Authority",ku:"Desthilat",ckb:"دەسەڵات",tr:"Yönetim"},
+fY:{en:"Year",ku:"Sal",ckb:"ساڵ",tr:"Yıl"},
+empty:{en:"No records match these filters. Clear a filter to see more.",ku:"Tu tomar li gorî van parzûnan nîne. Parzûnekê rake da ku bêtir bibînî.",ckb:"هیچ تۆمارێک لەگەڵ ئەم فلتەرانە ناگونجێت. فلتەرێک لابەرە بۆ بینینی زیاتر.",tr:"Bu filtrelere uyan kayıt yok. Daha fazlasını görmek için bir filtreyi kaldırın."},
+clear:{en:"Clear filters",ku:"Parzûnan rake",ckb:"فلتەرەکان لابەرە",tr:"Filtreleri temizle"},
+shown:{en:"{n} of {t} records",ku:"{n} ji {t} tomaran",ckb:"{n} لە {t} تۆمار",tr:"{t} kayıttan {n}"},
+val:{en:"Value",ku:"Nirx",ckb:"بەها",tr:"Değer"},
+place:{en:"Place",ku:"Cih",ckb:"شوێن",tr:"Yer"},
+who:{en:"Responsible",ku:"Berpirsiyar",ckb:"بەرپرسیار",tr:"Sorumlu"},
+people:{en:"People affected",ku:"Kesên bandor lê bûyî",ckb:"کەسانی زیانلێکەوتوو",tr:"Etkilenen kişi"},
+src:{en:"Sources",ku:"Çavkanî",ckb:"سەرچاوەکان",tr:"Kaynaklar"},
+noSrc:{en:"Sample record, no source yet.",ku:"Tomara nimûne, hê çavkanî tune.",ckb:"تۆماری نموونە، هێشتا سەرچاوەی نییە.",tr:"Örnek kayıt, henüz kaynak yok."},
+why:{en:"Why this rating",ku:"Çima ev nirxandin",ckb:"بۆچی ئەم هەڵسەنگاندنە",tr:"Neden bu derece"},
+byVal:{en:"Rating by value",ku:"Nirxandin li gorî nirxan",ckb:"هەڵسەنگاندن بەپێی بەهاکان",tr:"Değerlere göre derece"},
+did:{en:"What they did",ku:"Çi kirin",ckb:"چییان کرد",tr:"Ne yaptılar"},
+sample:{en:"Sample rating",ku:"Nirxandina nimûne",ckb:"هەڵسەنگاندنی نموونە",tr:"Örnek derece"},
+methodH:{en:"How we rate",ku:"Em çawa dinirxînin",ckb:"چۆن هەڵدەسەنگێنین",tr:"Nasıl derecelendiriyoruz"},
+m1:{en:"Each authority gets a rating for each of the six values, on a five-step scale adapted from the CIVICUS Monitor. The overall rating reflects the whole picture, not an average.",ku:"Her desthilat ji bo her yek ji şeş nirxan li ser pîvaneke pênc-pileyî ku ji CIVICUS Monitor hatiye adaptekirin, nirxandinekê digire. Nirxandina giştî wêneyê tevahî nîşan dide, ne navînî.",ckb:"هەر دەسەڵاتێک بۆ هەر یەک لە شەش بەهاکە هەڵسەنگاندنێک وەردەگرێت، لەسەر پێوەرێکی پێنج پلەیی کە لە CIVICUS Monitor وەرگیراوە. هەڵسەنگاندنی گشتی وێنەی تەواو دەردەخات، نەک تێکڕا.",tr:"Her yönetim, altı değerin her biri için CIVICUS Monitor'dan uyarlanan beş basamaklı bir ölçekte derece alır. Genel derece ortalamayı değil, bütün tabloyu yansıtır."},
+m2:{en:"Ratings rest on documented incidents. Every record names the authority responsible and links to who documented it. Kurdish authorities are held to the same standard as the states.",ku:"Nirxandin li ser bûyerên belgekirî ava dibin. Her tomar navê desthilata berpirsiyar dide û bi belgekarê xwe ve girêdayî ye. Desthilatên kurd jî bi heman pîvanê wek dewletan têne nirxandin.",ckb:"هەڵسەنگاندنەکان لەسەر ڕووداوی بەڵگەدارکراو دامەزراون. هەر تۆمارێک ناوی دەسەڵاتی بەرپرسیار دەبات و بەستەری ئەو لایەنەی هەیە کە بەڵگەی کردووە. دەسەڵاتە کوردییەکانیش بە هەمان پێوەری دەوڵەتەکان هەڵدەسەنگێندرێن.",tr:"Dereceler belgelenmiş olaylara dayanır. Her kayıt sorumlu yönetimi adlandırır ve belgeleyen kaynağa bağlantı verir. Kürt yönetimleri de devletlerle aynı ölçütle değerlendirilir."},
+m3:{en:"Places carry the names people in Kurdistan use. State borders are not drawn: the plot shows where things happened, not whose territory it is.",ku:"Cih bi navên ku mirovên li Kurdistanê bikar tînin hatine nivîsîn. Sînorên dewletan nehatine xêzkirin: nexşe nîşan dide ka tişt li ku qewimîn, ne ku ax a kê ye.",ckb:"شوێنەکان بەو ناوانە نووسراون کە خەڵکی کوردستان بەکاریان دەهێنن. سنووری دەوڵەتەکان نەکێشراون: نەخشەکە نیشان دەدات ڕووداوەکان لە کوێ ڕوویانداوە، نەک خاکەکە هی کێیە.",tr:"Yerler Kürdistan'da yaşayanların kullandığı adlarla yazılır. Devlet sınırları çizilmez: harita olayların nerede yaşandığını gösterir, toprağın kime ait olduğunu değil."},
+mapNote:{en:"Each square is one record, placed by latitude and longitude.",ku:"Her çargoşe tomarek e, li gorî paralel û merîdyenê hatiye danîn.",ckb:"هەر چوارگۆشەیەک تۆمارێکە، بەپێی هێڵەکانی پانی و درێژی دانراوە.",tr:"Her kare bir kayıttır, enlem ve boylama göre yerleştirilmiştir."},
+foot:{en:"A Justice Now project.",ku:"Projeyeke Justice Now.",ckb:"پڕۆژەیەکی Justice Now.",tr:"Bir Justice Now projesi."},
+langLbl:{en:"Language",ku:"Ziman",ckb:"زمان",tr:"Dil"}
+};
+const RATE=[
+ {en:"Open",ku:"Vekirî",ckb:"کراوە",tr:"Açık",d:{en:"People speak, gather and organise freely. Violations are rare and punished.",ku:"Mirov bi azadî diaxivin, dicivin û xwe birêxistin dikin. Binpêkirin kêm in û têne cezakirin.",ckb:"خەڵک بە ئازادی قسە دەکەن، کۆدەبنەوە و خۆیان ڕێکدەخەن. پێشێلکاری کەمە و سزای لەسەرە.",tr:"İnsanlar özgürce konuşur, toplanır ve örgütlenir. İhlaller nadirdir ve cezalandırılır."}},
+ {en:"Narrowed",ku:"Teng",ckb:"تەسک",tr:"Daraltılmış",d:{en:"Rights are mostly respected, but some people are harassed, fined or shut out.",ku:"Maf bi giştî têne parastin, lê hin kes têne tacîzkirin, cezakirin an dûrxistin.",ckb:"ماف زۆربەی کات ڕێزی لێدەگیرێت، بەڵام هەندێک کەس هەراسان دەکرێن، سزای دارایی دەدرێن یان دوور دەخرێنەوە.",tr:"Haklara çoğunlukla saygı gösterilir, ancak bazı kişiler taciz edilir, para cezası alır ya da dışlanır."}},
+ {en:"Obstructed",ku:"Astengkirî",ckb:"ڕێگریلێکراو",tr:"Engellenmiş",d:{en:"Authorities block critics through law and force: raids, bans, detentions.",ku:"Desthilat bi qanûn û hêzê rê li ber rexnegiran digirin: lêgerîn, qedexe, binçavkirin.",ckb:"دەسەڵات بە یاسا و هێز ڕێگری لە ڕەخنەگران دەکات: پەلامار، قەدەغەکردن، دەستگیرکردن.",tr:"Yönetim eleştirmenleri yasa ve güç yoluyla engeller: baskınlar, yasaklar, gözaltılar."}},
+ {en:"Repressed",ku:"Tepeserkirî",ckb:"سەرکوتکراو",tr:"Bastırılmış",d:{en:"Speaking out is dangerous. Critics are jailed, beaten or forced out.",ku:"Dengê xwe bilindkirin metirsîdar e. Rexnegir têne girtin, lêdan an derxistin.",ckb:"دەنگ هەڵبڕین مەترسیدارە. ڕەخنەگران زیندانی دەکرێن، لێیان دەدرێت یان دەردەکرێن.",tr:"Sesini yükseltmek tehlikelidir. Eleştirmenler hapsedilir, dövülür ya da sürülür."}},
+ {en:"Closed",ku:"Girtî",ckb:"داخراو",tr:"Kapalı",d:{en:"No independent voice is tolerated. Dissent can cost a life.",ku:"Tu dengê serbixwe nayê qebûlkirin. Dijberî dikare bibe sedema mirinê.",ckb:"هیچ دەنگێکی سەربەخۆ قبووڵ ناکرێت. ناڕەزایی دەربڕین دەکرێت ببێتە هۆی کوشتن.",tr:"Hiçbir bağımsız sese izin verilmez. Muhalefet hayata mal olabilir."}}
+];
+const VALS=[
+ {id:"exp",s:{en:"Expression",ku:"Derbirîn",ckb:"ڕادەربڕین",tr:"İfade"},f:{en:"Freedom of expression and the press",ku:"Azadiya derbirînê û çapemeniyê",ckb:"ئازادیی ڕادەربڕین و ڕۆژنامەگەری",tr:"İfade ve basın özgürlüğü"}},
+ {id:"asm",s:{en:"Assembly",ku:"Civîn",ckb:"کۆبوونەوە",tr:"Toplanma"},f:{en:"Freedom of peaceful assembly",ku:"Azadiya civîna aştiyane",ckb:"ئازادیی کۆبوونەوەی ئاشتیانە",tr:"Barışçıl toplanma özgürlüğü"}},
+ {id:"ass",s:{en:"Association",ku:"Rêxistin",ckb:"ڕێکخستن",tr:"Örgütlenme"},f:{en:"Freedom of association",ku:"Azadiya rêxistinbûnê",ckb:"ئازادیی ڕێکخستن",tr:"Örgütlenme özgürlüğü"}},
+ {id:"ele",s:{en:"Elections",ku:"Hilbijartin",ckb:"هەڵبژاردن",tr:"Seçimler"},f:{en:"Elections and participation",ku:"Hilbijartin û beşdarî",ckb:"هەڵبژاردن و بەشداری",tr:"Seçimler ve katılım"}},
+ {id:"law",s:{en:"Rule of law",ku:"Qanûn",ckb:"یاسا",tr:"Hukuk"},f:{en:"Rule of law and fair trial",ku:"Serweriya qanûnê û dadgehkirina adil",ckb:"سەروەریی یاسا و دادگاییکردنی دادپەروەرانە",tr:"Hukukun üstünlüğü ve adil yargılanma"}},
+ {id:"wmr",s:{en:"Women & minorities",ku:"Jin û kêmnetewe",ckb:"ژنان و کەمینەکان",tr:"Kadın ve azınlıklar"},f:{en:"Women's and minority rights",ku:"Mafên jinan û kêmneteweyan",ckb:"مافی ژنان و کەمینەکان",tr:"Kadın ve azınlık hakları"}}
+];
+const AUTH=[
+ {id:"tr",n:{en:"Turkish state",ku:"Dewleta Tirk",ckb:"دەوڵەتی تورک",tr:"Türk devleti"},o:3,p:3,v:[3,3,3,2,3,3],why:{en:"Elected Kurdish officials removed and replaced by trustees. Journalists tried on terrorism charges for their reporting. Rallies routinely banned or dispersed."}},
+ {id:"ir",n:{en:"Iranian state",ku:"Dewleta Îranê",ckb:"دەوڵەتی ئێران",tr:"İran devleti"},o:4,p:4,v:[4,4,4,4,4,4],why:{en:"Activists held incommunicado. Death sentences handed down after unfair trials. No independent organising is tolerated."}},
+ {id:"iq",n:{en:"Iraqi federal government",ku:"Hikûmeta federal a Iraqê",ckb:"حکوومەتی فیدراڵی عێراق",tr:"Irak federal hükümeti"},o:2,p:2,v:[2,2,1,2,2,3],why:{en:"Cultural and civic groups face closure orders in disputed areas. Protests by minorities blocked by federal forces."}},
+ {id:"krg",n:{en:"Kurdistan Regional Government",ku:"Hikûmeta Herêma Kurdistanê",ckb:"حکوومەتی هەرێمی کوردستان",tr:"Kürdistan Bölgesel Yönetimi"},o:3,p:2,v:[3,3,2,2,3,2],why:{en:"Journalists detained over their reporting. Salary protests dispersed. Activists convicted on the basis of private messages. Worse than in 2025."}},
+ {id:"sy",n:{en:"Syrian state",ku:"Dewleta Sûriyê",ckb:"دەوڵەتی سووریا",tr:"Suriye devleti"},o:4,p:4,v:[4,3,4,4,4,4],why:{en:"Kurdish media ordered off air. Neighbourhood council members detained at checkpoints. Returnees threatened by state-affiliated factions."}},
+ {id:"aanes",n:{en:"Autonomous Administration (AANES)",ku:"Rêveberiya Xweser (AANES)",ckb:"ئیدارەی خۆسەر (AANES)",tr:"Özerk Yönetim (AANES)"},o:2,p:2,v:[2,2,2,3,2,1],why:{en:"Offices of an opposition party closed. Journalists briefly detained. Protests against conscription dispersed."}}
+];
+const KIND={detention:{en:"Detention",ku:"Binçavkirin",ckb:"دەستگیرکردن",tr:"Gözaltı"},dispersal:{en:"Protest dispersed",ku:"Xwepêşandan hate belavkirin",ckb:"خۆپیشاندان بڵاوەی پێکرا",tr:"Eylem dağıtıldı"},closure:{en:"Outlet closed",ku:"Dezgeh hate girtin",ckb:"دەزگا داخرا",tr:"Yayın organı kapatıldı"},ban:{en:"Organisation banned",ku:"Rêxistin hate qedexekirin",ckb:"ڕێکخراو قەدەغەکرا",tr:"Örgüt yasaklandı"},trial:{en:"Unfair trial",ku:"Dadgehkirina neadil",ckb:"دادگاییکردنی نادادپەروەرانە",tr:"Adil olmayan yargılama"},election:{en:"Election interference",ku:"Destwerdana di hilbijartinê de",ckb:"دەستێوەردان لە هەڵبژاردن",tr:"Seçime müdahale"},threat:{en:"Threats and harassment",ku:"Gef û tacîz",ckb:"هەڕەشە و هەراسانکردن",tr:"Tehdit ve taciz"}};
+const PL={
+ sil:{lat:35.56,lon:45.43,en:"Silêmanî",ckb:"سلێمانی"},hew:{lat:36.19,lon:44.01,en:"Hewlêr",ckb:"هەولێر"},duh:{lat:36.87,lon:42.99,en:"Duhok",ckb:"دهۆک"},hel:{lat:35.18,lon:45.99,en:"Helebce",ckb:"هەڵەبجە"},
+ amd:{lat:37.91,lon:40.24,en:"Amed",ckb:"ئامەد"},wan:{lat:38.5,lon:43.38,en:"Wan",ckb:"وان"},col:{lat:37.58,lon:43.74,en:"Colemêrg",ckb:"جۆلەمێرگ"},eli:{lat:37.88,lon:41.13,en:"Êlih",ckb:"ئێلح"},
+ sin:{lat:35.31,lon:46.99,en:"Sine",ckb:"سنە"},meh:{lat:36.76,lon:45.72,en:"Mehabad",ckb:"مەهاباد"},kir:{lat:34.31,lon:47.06,en:"Kirmaşan",ckb:"کرماشان"},urm:{lat:37.55,lon:45.07,en:"Ûrmiye",ckb:"ورمێ"},
+ ker:{lat:35.47,lon:44.39,en:"Kerkûk",ckb:"کەرکووک"},sen:{lat:36.32,lon:41.86,en:"Şengal",ckb:"شەنگال"},xan:{lat:34.35,lon:45.39,en:"Xaneqîn",ckb:"خانەقین"},
+ qam:{lat:37.05,lon:41.22,en:"Qamişlo",ckb:"قامیشلۆ"},kob:{lat:36.89,lon:38.35,en:"Kobanî",ckb:"کۆبانێ"},hes:{lat:36.5,lon:40.75,en:"Hesekê",ckb:"حەسەکە"},
+ efr:{lat:36.51,lon:36.87,en:"Efrîn",ckb:"عەفرین"},hlb:{lat:36.2,lon:37.16,en:"Heleb",ckb:"حەلەب"}
+};
+const DATA=[
+ {uid:"k1",date:"2026-11-28",a:"krg",v:"exp",k:"detention",pl:"sil",n:1,s:{en:"A local journalist was detained after reporting on unpaid public-sector salaries and held for nine days without charge."},src:[]},
+ {uid:"k2",date:"2026-06-14",a:"krg",v:"asm",k:"dispersal",pl:"hew",n:40,s:{en:"Security forces dispersed a teachers' sit-in over salary delays. About forty people were briefly detained."},src:[]},
+ {uid:"k3",date:"2025-10-02",a:"krg",v:"law",k:"trial",pl:"duh",n:3,s:{en:"Three activists were sentenced on the basis of private messages, in a trial that observers said fell short of fair-trial standards."},src:[]},
+ {uid:"t1",date:"2026-09-20",a:"tr",v:"asm",k:"dispersal",pl:"amd",n:25,s:{en:"Police used tear gas on a commemorative rally and detained twenty-five people."},src:[]},
+ {uid:"t2",date:"2026-03-05",a:"tr",v:"ele",k:"election",pl:"wan",n:1,s:{en:"An elected co-mayor was removed from office and replaced by a state-appointed trustee."},src:[]},
+ {uid:"t3",date:"2025-07-11",a:"tr",v:"exp",k:"trial",pl:"col",n:2,s:{en:"Two journalists were tried on terrorism charges over their reporting."},src:[]},
+ {uid:"i1",date:"2026-10-08",a:"ir",v:"ass",k:"detention",pl:"sin",n:4,s:{en:"Four civil society activists were arrested and held incommunicado."},src:[]},
+ {uid:"i2",date:"2026-01-19",a:"ir",v:"wmr",k:"detention",pl:"meh",n:2,s:{en:"Two women were detained for organising a women's rights gathering."},src:[]},
+ {uid:"i3",date:"2025-04-22",a:"ir",v:"law",k:"trial",pl:"urm",n:1,s:{en:"A Kurdish political prisoner was sentenced to death after a trial without access to a lawyer of their choice."},src:[]},
+ {uid:"q1",date:"2026-08-30",a:"iq",v:"ass",k:"ban",pl:"ker",n:1,s:{en:"Provincial authorities ordered a Kurdish cultural association to close."},src:[]},
+ {uid:"q2",date:"2025-12-03",a:"iq",v:"asm",k:"dispersal",pl:"sen",n:60,s:{en:"Federal forces blocked an Ezidi protest march on the road into the town."},src:[]},
+ {uid:"q3",date:"2025-05-17",a:"iq",v:"wmr",k:"threat",pl:"xan",n:5,s:{en:"Kurdish women candidates reported threats ahead of provincial elections."},src:[]},
+ {uid:"s1",date:"2026-07-25",a:"sy",v:"ass",k:"detention",pl:"hlb",n:7,s:{en:"Members of a neighbourhood council were detained at a checkpoint."},src:[]},
+ {uid:"s2",date:"2026-02-10",a:"sy",v:"wmr",k:"threat",pl:"efr",n:12,s:{en:"Women returning to their villages reported threats and the seizure of homes by state-affiliated factions."},src:[]},
+ {uid:"s3",date:"2025-03-09",a:"sy",v:"exp",k:"closure",pl:"hlb",n:1,s:{en:"A Kurdish-language radio station was ordered off air."},src:[]},
+ {uid:"a1",date:"2026-10-30",a:"aanes",v:"exp",k:"detention",pl:"qam",n:1,s:{en:"A journalist working for an opposition-linked outlet was detained and released without charge."},src:[]},
+ {uid:"a2",date:"2026-04-02",a:"aanes",v:"ass",k:"ban",pl:"hes",n:1,s:{en:"Local security forces closed the offices of an opposition Kurdish party."},src:[]},
+ {uid:"a3",date:"2025-08-14",a:"aanes",v:"asm",k:"dispersal",pl:"kob",n:15,s:{en:"A protest against conscription was dispersed and its organisers briefly held."},src:[]}
+];
+
+let lang="en";
+try{lang=localStorage.getItem("kdm-lang")||"en"}catch(e){}
+if(!LANGS.some(l=>l[0]==lang))lang="en";
+const st={v:null,a:"",y:"",sel:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tx=o=>o?(o[lang]??o.en??""):"";
+const T=k=>tx(L[k]);
+const aOf=id=>AUTH.find(a=>a.id==id);
+const vOf=id=>VALS.find(v=>v.id==id);
+const plName=id=>{const p=PL[id];return p?(lang=="ckb"?p.ckb:p.en):id};
+const trend=a=>a.o>a.p?["worse","↓"]:a.o<a.p?["better","↑"]:["same","="];
+const years=[...new Set(DATA.map(d=>d.date.slice(0,4)))].sort().reverse();
+
+function langs(){
+  $("#langs").setAttribute("aria-label",T("langLbl"));
+  $("#langs").innerHTML=LANGS.map(([id,n])=>`<button lang="${id}" data-l="${id}" aria-pressed="${id==lang}">${n}</button>`).join("");
+}
+
+function board(){
+  const head=`<div class="row head" aria-hidden="true"><span>${T("cAuth")}</span><span>${T("cOv")}</span>${VALS.map(v=>`<span>${esc(tx(v.s))}</span>`).join("")}<span>${T("cTr")}</span><span>${T("cRec")}</span></div>`;
+  const rows=AUTH.map(a=>{
+    const n=DATA.filter(d=>d.a==a.id).length,[tk,ic]=trend(a);
+    return `<a class="row" href="#${a.id}"><span class="nm">${esc(tx(a.n))}</span><span class="ov c${a.o}">${esc(tx(RATE[a.o]))}</span>${a.v.map((r,i)=>`<span class="vc" title="${esc(tx(VALS[i].s))}: ${esc(tx(RATE[r]))}"><i class="c${r}"></i><span class="sr">${esc(tx(VALS[i].s))}: ${esc(tx(RATE[r]))}</span></span>`).join("")}<span class="tr"><span aria-hidden="true">${ic}&nbsp;</span>${T(tk)}</span><span class="nr">${n}<span class="sr"> ${T("cRec")}</span></span></a>`;
+  }).join("");
+  return `<div class="vlabels" aria-hidden="true">${VALS.map(v=>`<span>${esc(tx(v.s))}</span>`).join("")}</div><div class="board">${head}${rows}</div>`;
+}
+
+function scale(){
+  return `<div class="scale">${RATE.map((r,i)=>`<div><i class="c${i}"></i><b>${esc(tx(r))}</b><p>${esc(tx(r.d))}</p></div>`).join("")}</div>`;
+}
+
+function filtered(fixedA){
+  return DATA.filter(d=>(!st.v||d.v==st.v)&&(fixedA?d.a==fixedA:(!st.a||d.a==st.a))&&(!st.y||d.date.startsWith(st.y))).sort((x,y)=>y.date.localeCompare(x.date));
+}
+
+// equirectangular plot of lon 36–48.5, lat 33.8–39.6
+const X0=36,X1=48.5,Y0=33.8,Y1=39.6,K=Math.cos(36.7*Math.PI/180),SC=80;
+const px=lon=>(lon-X0)*K*SC,py=lat=>(Y1-lat)*SC;
+function plot(recs){
+  const W=px(X1),H=py(Y0);
+  let g="";
+  for(let lon=37;lon<=48;lon++)g+=`<line class="g" x1="${px(lon)}" x2="${px(lon)}" y1="0" y2="${H}"/><text class="gl" x="${px(lon)+3}" y="${H-4}">${lon}°E</text>`;
+  for(let lat=34;lat<=39;lat++)g+=`<line class="g" x1="0" x2="${W}" y1="${py(lat)}" y2="${py(lat)}"/><text class="gl" x="3" y="${py(lat)-4}">${lat}°N</text>`;
+  const used=new Set(recs.map(r=>r.pl));
+  const labels=Object.entries(PL).filter(([id])=>used.has(id)).map(([id,p])=>`<text class="pl" x="${px(p.lon)+11}" y="${py(p.lat)+4}">${esc(plName(id))}</text>`).join("");
+  const seen={};
+  const pts=recs.map(r=>{const p=PL[r.pl],i=seen[r.pl]=(seen[r.pl]||0)+1;
+    return `<rect class="pt${st.sel==r.uid?" sel":""}" data-r="${r.uid}" x="${px(p.lon)-7-(i-1)*16}" y="${py(p.lat)-7}" width="14" height="14" tabindex="0" role="button" aria-label="${esc(tx(KIND[r.k]))}, ${esc(plName(r.pl))}, ${r.date}"/>`}).join("");
+  return `<div class="plot"><svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="${esc(T("mapNote"))}">${g}${labels}${pts}</svg><p>${T("mapNote")}</p></div>`;
+}
+
+function list(recs){
+  if(!recs.length)return `<div class="list"><p class="empty">${T("empty")}</p></div>`;
+  return `<div class="list">${recs.map(r=>`<details class="rec${st.sel==r.uid?" sel":""}" id="r-${r.uid}"${st.sel==r.uid?" open":""}>
+<summary><span class="d" dir="ltr">${r.date}</span><span class="k">${esc(tx(KIND[r.k]))}, ${esc(plName(r.pl))}</span><span class="m">${esc(tx(aOf(r.a).n))}</span></summary>
+<div class="body"><p>${esc(tx(r.s))}</p><dl><dt>${T("who")}</dt><dd><a href="#${r.a}">${esc(tx(aOf(r.a).n))}</a></dd><dt>${T("val")}</dt><dd>${esc(tx(vOf(r.v).f))}</dd><dt>${T("place")}</dt><dd>${esc(plName(r.pl))}</dd>${r.n!=null?`<dt>${T("people")}</dt><dd>${esc(r.n)}</dd>`:""}</dl>
+${r.src&&r.src.length?`<p class="src">${T("src")}: ${r.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(", ")}</p>`:`<p class="src">${T("noSrc")}</p>`}</div></details>`).join("")}</div>`;
+}
+
+function filters(fixedA){
+  const total=fixedA?DATA.filter(d=>d.a==fixedA).length:DATA.length,recs=filtered(fixedA);
+  const vb=[[null,T("allV")],...VALS.map(v=>[v.id,tx(v.s)])].map(([id,n])=>`<button data-v="${id??""}" aria-pressed="${st.v==id}">${esc(n)}</button>`).join("");
+  const as=fixedA?"":`<label><span class="sr">${T("fA")}</span><select id="fa"><option value="">${T("allA")}</option>${AUTH.map(a=>`<option value="${a.id}"${st.a==a.id?" selected":""}>${esc(tx(a.n))}</option>`).join("")}</select></label>`;
+  const ys=`<label><span class="sr">${T("fY")}</span><select id="fy"><option value="">${T("allY")}</option>${years.map(y=>`<option${st.y==y?" selected":""}>${y}</option>`).join("")}</select></label>`;
+  const active=st.v||st.y||(!fixedA&&st.a);
+  return `<div class="filters"><div class="chips" role="group" aria-label="${T("val")}">${vb}</div>${as}${ys}<span class="count" aria-live="polite">${T("shown").replace("{n}",recs.length).replace("{t}",total)}</span>${active?`<button class="clear" id="clr">${T("clear")}</button>`:""}</div><div class="split">${plot(recs)}${list(recs)}</div>`;
+}
+
+function method(){
+  return `<section><div class="wrap"><h2>${T("methodH")}</h2><div class="method"><p>${T("m1")}</p><p>${T("m2")}</p><p>${T("m3")}</p></div></div></section>`;
+}
+
+function home(){
+  return `<div class="wrap"><h1>${T("q")}</h1><p class="lede">${T("lede")}</p><p class="upd">${T("upd")}</p>${board()}</div>
+<section><div class="wrap"><h2>${T("scaleH")}</h2>${scale()}</div></section>
+<section id="incidents"><div class="wrap"><h2>${T("recH")}</h2><div id="inc">${filters()}</div></div></section>${method()}`;
+}
+
+function authority(a){
+  const [tk,ic]=trend(a);
+  return `<div class="wrap"><a class="back" href="#">${T("allA")}</a><h1>${esc(tx(a.n))}</h1>
+<div class="verdict"><div class="big c${a.o}">${esc(tx(RATE[a.o]))}</div><div class="why"><h3>${T("why")}</h3><p>${esc(tx(a.why))}</p><p><span aria-hidden="true">${ic} </span>${T("cTr")}: ${T(tk)}</p><span class="tag">${T("sample")}</span></div></div>
+<h2>${T("byVal")}</h2><div class="vals">${a.v.map((r,i)=>`<div class="val"><span class="vn">${esc(tx(VALS[i].f))}</span><span class="steps" aria-hidden="true">${RATE.map((_,j)=>`<i class="${j==r?"c"+j:"o"}"></i>`).join("")}</span><span class="vw">${esc(tx(RATE[r]))}</span></div>`).join("")}</div></div>
+<section id="incidents"><div class="wrap"><h2>${T("did")}</h2><div id="inc">${filters(a.id)}</div></div></section>${method()}`;
+}
+
+function cur(){const id=location.hash.slice(1);return aOf(id)}
+function render(){
+  const root=document.documentElement;
+  root.lang=lang;root.dir=lang=="ckb"?"rtl":"ltr";
+  document.title=T("title");
+  $("#brand").textContent=T("title");$("#note").textContent=T("note");$("#foot").textContent=T("foot");
+  langs();
+  const a=cur();
+  $("#main").innerHTML=a?authority(a):home();
+}
+function renderInc(){const a=cur();const el=$("#inc");if(el)el.innerHTML=filters(a&&a.id)}
+
+document.addEventListener("click",e=>{
+  const l=e.target.closest("[data-l]");
+  if(l){lang=l.dataset.l;try{localStorage.setItem("kdm-lang",lang)}catch(x){}render();return}
+  const v=e.target.closest("[data-v]");
+  if(v){st.v=v.dataset.v||null;st.sel=null;renderInc();return}
+  if(e.target.closest("#clr")){st.v=null;st.a="";st.y="";st.sel=null;renderInc();return}
+  const p=e.target.closest("rect.pt");
+  if(p)pick(p.dataset.r);
+});
+document.addEventListener("keydown",e=>{const p=e.target.closest&&e.target.closest("rect.pt");if(p&&(e.key=="Enter"||e.key==" ")){e.preventDefault();pick(p.dataset.r)}});
+document.addEventListener("change",e=>{
+  if(e.target.id=="fa"){st.a=e.target.value;st.sel=null;renderInc()}
+  if(e.target.id=="fy"){st.y=e.target.value;st.sel=null;renderInc()}
+});
+document.addEventListener("toggle",e=>{
+  const d=e.target;if(!d.classList||!d.classList.contains("rec"))return;
+  const uid=d.id.slice(2);
+  document.querySelectorAll("rect.pt").forEach(r=>r.classList.toggle("sel",r.dataset.r==uid&&d.open));
+},true);
+function pick(uid){
+  st.sel=uid;renderInc();
+  const d=document.getElementById("r-"+uid);
+  if(d)d.scrollIntoView({block:"nearest"});
+}
+addEventListener("hashchange",()=>{st.v=null;st.a="";st.y="";st.sel=null;render();scrollTo(0,0)});
+window.__kdm={DATA,AUTH,render,st};
+render();
+}
+</script>
+</body>
+</html>
