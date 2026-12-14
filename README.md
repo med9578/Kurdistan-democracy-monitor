@@ -1,6 +1,6 @@
 # Kurdistan Democracy Monitor
 
-A Justice Now monitor of democracy and democratic values across Kurdistan. It rates six
+A monitor of democracy and democratic values across Kurdistan. It rates six
 governing authorities (Turkish state, Iranian state, Iraqi federal government, Kurdistan
 Regional Government, Syrian state, Autonomous Administration) on six values: expression and
 the press, peaceful assembly, association, elections and participation, rule of law and fair
