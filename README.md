@@ -39,6 +39,6 @@ python3 tools/build_map.py PATH/TO/kurdistan-map/source index.html
 
 ## Before going live
 
-- `og.png` is the preview image shown when the page is shared. Its full address points at https://med9578.github.io/kurdistan-map/democracy-monitor/og.png; change it in `index.html` if the monitor moves.
+- `og.png` is the preview image shown when the page is shared. Its full address points at https://med9578.github.io/Kurdistan-democracy-monitor/og.png; change it in `index.html` if the monitor moves.
 - Fill in the yellow "To be added" boxes on the About page: who publishes the monitor, a secure way to reach the team, how reports are checked, and contact details.
 - The About page text is in all four languages; record summaries and the "Why this rating" text are still English only.
