@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kurdistan Democracy Monitor</title>
-<meta name="description" content="How free is life under each authority in Kurdistan? Ratings of six governing authorities on six democratic values, with the documented incidents behind them. In Kurmancî, Sorani, Turkish and English.">
+<meta name="description" content="A public, sourced record of restrictions on democratic freedoms and digital rights under each authority that governs parts of Kurdistan. In Kurmancî, Sorani, Turkish and English.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kurdistan Democracy Monitor">
-<meta property="og:description" content="Ratings of six authorities in Kurdistan on six democratic values, from open to closed, with the documented incidents behind them.">
+<meta property="og:description" content="A public, sourced record of restrictions on democratic freedoms and digital rights under each authority that governs parts of Kurdistan.">
 <meta property="og:url" content="https://med9578.github.io/Kurdistan-democracy-monitor/">
 <meta property="og:image" content="https://med9578.github.io/Kurdistan-democracy-monitor/og.png">
 <link rel="canonical" href="https://med9578.github.io/Kurdistan-democracy-monitor/">
@@ -108,6 +108,7 @@ section{padding-block:64px;border-top:1px solid var(--line)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{color:#15171a}}
 select{border:1px solid var(--line-strong);background:var(--surface);min-height:40px;padding:6px 10px;font-size:15px;border-radius:var(--rad-s)}
 .count{font-size:15px;color:var(--muted)}
+.rev{margin:-12px 0 20px;font-size:15px;color:var(--muted)}
 .chips button.dig{border-style:dashed}
 .chips button.dig[aria-pressed=true]{border-style:solid}
 .chips.dks{margin-top:-4px;padding-inline-start:12px;border-inline-start:2px solid var(--primary)}
@@ -127,7 +128,7 @@ select{border:1px solid var(--line-strong);background:var(--surface);min-height:
 .dn:hover{background:var(--primary);color:var(--surface)}
 .dz{color:var(--muted)}
 .tt .dn{background:none;text-decoration:underline;text-underline-offset:3px}
-.dline{margin:16px 0 0;font-weight:600}
+.dline{margin:16px 0 40px;font-weight:600}
 @media (max-width:900px){
  .dr.dh{display:none}
  .dr{grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 6px}
@@ -239,7 +240,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:15px;color:
   <nav class="nav" id="nav" aria-label="Main"></nav>
   <div class="langs" role="group" aria-label="Language" id="langs"></div>
 </div></header>
-<div class="note"><div class="wrap" id="note">Ratings are samples for testing the design. Incident records are real, compiled from published sources in December 2026, and still need review.</div></div>
+<div class="note" id="noteBar" hidden><div class="wrap" id="note"></div></div>
 <main id="main"><div class="wrap"><h1>How free is life under each authority in Kurdistan?</h1></div></main>
 <footer><div class="wrap"><span id="foot">Kurdistan Democracy Monitor.</span><span id="flinks"></span></div></footer>
 
@@ -269,6 +270,12 @@ dissLong:{en:"Integrated into the Syrian state, August 2026",ku:"Tevlî dewleta 
 endH:{en:"What happened to it",ku:"Çi hat serê wê",ckb:"چی بەسەر هات",tr:"Ne oldu"},
 byValOld:{en:"Last rating by value (2025)",ku:"Nirxandina dawî li gorî nirxan (2025)",ckb:"دوایین هەڵسەنگاندن بەپێی بەهاکان (2025)",tr:"Değerlere göre son derece (2025)"},
 former:{en:"Former authority",ku:"Desthilata berê",ckb:"دەسەڵاتی پێشوو",tr:"Eski yönetim"},
+lede0:{en:"A public record of what the authorities governing Kurdistan do to people who speak, gather and organise, with a source for every incident. Ratings of each authority will be added once they have been reviewed.",ku:"Tomareke giştî ya tiştên ku desthilatên ku Kurdistanê birêve dibin li dijî kesên ku diaxivin, dicivin û xwe birêxistin dikin dikin, bi çavkaniyekê ji bo her bûyerê. Nirxandinên her desthilatê dê piştî kontrolkirinê bên zêdekirin.",ckb:"تۆمارێکی گشتی لەوەی دەسەڵاتەکانی کوردستان بەرامبەر ئەو کەسانە دەیکەن کە قسە دەکەن، کۆدەبنەوە و خۆیان ڕێکدەخەن، بە سەرچاوەیەک بۆ هەر ڕووداوێک. هەڵسەنگاندنی هەر دەسەڵاتێک دوای پێداچوونەوە زیاد دەکرێت.",tr:"Kürdistan'ı yöneten otoritelerin konuşan, toplanan ve örgütlenen insanlara yaptıklarının, her olay için bir kaynakla tutulan kamuya açık kaydı. Her otoritenin puanı, gözden geçirildikten sonra eklenecek."},
+aboutLede0:{en:"The Kurdistan Democracy Monitor keeps a public, sourced record of restrictions on expression, assembly, association, elections, the rule of law, women's and minority rights and digital rights under each authority that governs parts of Kurdistan. Ratings of each authority will be added once they have been reviewed.",ku:"Çavdêriya Demokrasiyê ya Kurdistanê tomareke giştî û bi çavkanî ya sînorkirinên li ser derbirîn, civîn, rêxistinbûn, hilbijartin, serweriya qanûnê, mafên jin û kêmneteweyan û mafên dîjîtal di bin her desthilatekê ku beşên Kurdistanê birêve dibe de diparêze. Nirxandinên her desthilatê dê piştî kontrolkirinê bên zêdekirin.",ckb:"چاودێریی دیموکراسیی کوردستان تۆمارێکی گشتی و بە سەرچاوە لە سنووردارکردنی ڕادەربڕین، کۆبوونەوە، ڕێکخستن، هەڵبژاردن، سەروەریی یاسا، مافی ژنان و کەمینەکان و مافە دیجیتاڵییەکان لە ژێر هەر دەسەڵاتێک کە بەشێکی کوردستان بەڕێوە دەبات دەپارێزێت. هەڵسەنگاندنی هەر دەسەڵاتێک دوای پێداچوونەوە زیاد دەکرێت.",tr:"Kürdistan Demokrasi İzleyicisi, Kürdistan'ın bölümlerini yöneten her otoritenin altında ifade, toplanma, örgütlenme, seçimler, hukukun üstünlüğü, kadın ve azınlık hakları ile dijital haklara yönelik kısıtlamaların kamuya açık, kaynaklı bir kaydını tutar. Her otoritenin puanı, gözden geçirildikten sonra eklenecek."},
+methodH0:{en:"How we record",ku:"Em çawa tomar dikin",ckb:"چۆن تۆمار دەکەین",tr:"Nasıl kaydediyoruz"},
+m10:{en:"Every record names the authority responsible, the democratic value affected and the reports it comes from. Records with only one source are marked. Kurdish authorities are held to the same standard as the states.",ku:"Her tomar desthilata berpirsiyar, nirxa demokratîk a ku zirar dîtiye û raporên ku jê hatiye nîşan dide. Tomarên bi tenê yek çavkanî tên nîşankirin. Desthilatên kurdî jî wek dewletan bi heman pîvanê tên nirxandin.",ckb:"هەر تۆمارێک ناوی دەسەڵاتی بەرپرسیار، ئەو بەها دیموکراسییەی زیانی پێگەیشتووە و ئەو ڕاپۆرتانەی لێیانەوە هاتووە دەهێنێت. ئەو تۆمارانەی تەنها یەک سەرچاوەیان هەیە نیشانە دەکرێن. دەسەڵاتە کوردییەکان بە هەمان پێوەری دەوڵەتەکان هەڵدەسەنگێنرێن.",tr:"Her kayıt sorumlu otoriteyi, etkilenen demokratik değeri ve dayandığı haberleri belirtir. Tek kaynaklı kayıtlar işaretlenir. Kürt otoriteleri de devletlerle aynı ölçüte tabidir."},
+foot0:{en:"Kurdistan Democracy Monitor. Incidents compiled from published sources, December 2026; under review.",ku:"Çavdêriya Demokrasiyê ya Kurdistanê. Bûyer ji çavkaniyên weşandî hatine berhevkirin, Kanûna 2026an; di bin lêkolînê de ne.",ckb:"چاودێریی دیموکراسیی کوردستان. ڕووداوەکان لە سەرچاوە بڵاوکراوەکانەوە کۆکراونەتەوە، کانوونی یەکەمی 2026؛ لە ژێر پێداچوونەوەدان.",tr:"Kürdistan Demokrasi İzleyicisi. Olaylar yayımlanmış kaynaklardan derlendi, Aralık 2026; inceleniyor."},
+rev:{en:"Records compiled from published sources; under review.",ku:"Tomar ji çavkaniyên weşandî hatine berhevkirin; di bin lêkolînê de ne.",ckb:"تۆمارەکان لە سەرچاوە بڵاوکراوەکانەوە کۆکراونەتەوە؛ لە ژێر پێداچوونەوەدان.",tr:"Kayıtlar yayımlanmış kaynaklardan derlendi; inceleniyor."},
 digH:{en:"Digital rights",ku:"Mafên dîjîtal",ckb:"مافە دیجیتاڵییەکان",tr:"Dijital haklar"},
 digLede:{en:"Arrests and trials over online posts, seized phones, blocked websites and platforms, and internet shutdowns, by authority. These are counts of documented incidents, not a rating.",ku:"Girtin û dadgehkirinên ji ber parvekirinên li ser înternetê, telefonên desteserkirî, malper û platformên astengkirî, û qutkirina înternetê, li gorî desthilatê. Ev hejmarên bûyerên belgekirî ne, ne nirxandin in.",ckb:"دەستگیرکردن و دادگاییکردن بەهۆی پۆستی ئۆنلاین، دەستبەسەرداگرتنی مۆبایل، بلۆککردنی ماڵپەڕ و پلاتفۆرم، و بڕینی ئینتەرنێت، بەپێی دەسەڵات. ئەمانە ژمارەی ڕووداوی بەڵگەدارن، هەڵسەنگاندن نین.",tr:"Çevrimiçi paylaşımlar nedeniyle gözaltı ve yargılamalar, el konulan telefonlar, engellenen web siteleri ve platformlar ve internet kesintileri, yönetime göre. Bunlar belgelenmiş olay sayılarıdır, bir puan değildir."},
 digOnly:{en:"Digital rights only",ku:"Tenê mafên dîjîtal",ckb:"تەنها مافە دیجیتاڵییەکان",tr:"Yalnızca dijital haklar"},
@@ -356,6 +363,9 @@ const AUTH=[
  endWhy:{en:"The Autonomous Administration no longer exists. After the Syrian government's offensive in January 2026, an agreement signed on 30 January began its integration into the Syrian state, which was completed on 20 August 2026; the SDF was dissolved into the Syrian army on 25 August. The monitor keeps its record up to then. Restrictions in the same areas since August 2026 are listed under the Syrian state.",ku:"Rêveberiya Xweser êdî tune ye. Piştî êrîşa hikûmeta Sûriyê ya Çileya 2026an, peymanek ku di 30ê Çile de hat îmzekirin tevlîbûna wê ya nav dewleta Sûriyê da destpêkirin, ku di 20ê Tebaxa 2026an de temam bû; HSD di 25ê Tebaxê de di nav artêşa Sûriyê de hat helandin. Çavdêrî tomara wê heta wê demê diparêze. Sînorkirinên li heman deveran ji Tebaxa 2026an ve di bin dewleta Sûriyê de ne.",ckb:"ئیدارەی خۆسەر ئیتر بوونی نییە. دوای هێرشی حکوومەتی سووریا لە کانوونی دووەمی 2026، ڕێککەوتنێک کە لە 30ی کانوونی دووەم واژۆ کرا تێکەڵبوونی بە دەوڵەتی سووریا دەستپێکرد، کە لە 20ی ئابی 2026 تەواو بوو؛ هەسەدە لە 25ی ئاب لە سوپای سووریادا تواندرایەوە. چاودێری تۆمارەکەی تا ئەو کاتە دەپارێزێت. سنووردارکردنەکان لە هەمان ناوچەکان لە ئابی 2026ەوە لە ژێر دەوڵەتی سووریادان.",tr:"Özerk Yönetim artık yok. Suriye hükümetinin Ocak 2026 saldırısından sonra 30 Ocak'ta imzalanan bir anlaşma, Suriye devletine entegrasyonunu başlattı ve bu süreç 20 Ağustos 2026'da tamamlandı; SDG 25 Ağustos'ta Suriye ordusuna katıldı. İzleyici kaydını o tarihe kadar tutar. Aynı bölgelerde Ağustos 2026'dan bu yana yaşanan kısıtlamalar Suriye devleti altında listelenir."},
  endSrc:[{title:"Wikipedia: DAANES–Syria relations",url:"https://en.wikipedia.org/wiki/DAANES%E2%80%93Syria_relations"},{title:"Wikipedia: 2026 northeastern Syria offensive",url:"https://en.wikipedia.org/wiki/2026_northeastern_Syria_offensive"},{title:"Wikipedia: Syrian Democratic Forces",url:"https://en.wikipedia.org/wiki/Syrian_Democratic_Forces"}]}
 ];
+/* Ratings are hidden until the team has set real ones. Set to true to show the scoreboard, ratings and the notice band again. */
+const SHOW_RATINGS=false;
+if(!SHOW_RATINGS)for(const k of ["lede","aboutLede","methodH","m1","foot"])if(L[k+"0"])L[k]=L[k+"0"];
 const DCAT={online:{s:{en:"Online speech",ku:"Axaftina li ser înternetê",ckb:"قسەی ئۆنلاین",tr:"Çevrimiçi ifade"},f:{en:"Arrested or tried for online speech",ku:"Ji ber axaftina li ser înternetê hatin girtin an dadgehkirin",ckb:"دەستگیرکردن یان دادگاییکردن بەهۆی قسەی ئۆنلاین",tr:"Çevrimiçi ifade nedeniyle gözaltı ya da yargılama"}},
 device:{s:{en:"Devices seized",ku:"Amûr desteser kirin",ckb:"دەستبەسەرداگرتنی ئامێر",tr:"Cihaza el koyma"},f:{en:"Phones and devices seized or searched",ku:"Telefon û amûr hatin desteserkirin an lêgerîn",ckb:"مۆبایل و ئامێر دەستیان بەسەردا گیرا یان پشکنران",tr:"Telefon ve cihazlara el konuldu ya da arandı"}},
 block:{s:{en:"Blocks",ku:"Astengkirin",ckb:"بلۆککردن",tr:"Erişim engelleri"},f:{en:"Websites, apps and accounts blocked",ku:"Malper, sepan û hesab hatin astengkirin",ckb:"ماڵپەڕ، ئەپ و هەژمار بلۆک کران",tr:"Web siteleri, uygulamalar ve hesaplar engellendi"}},
@@ -458,7 +468,7 @@ function filters(fixedA){
 }
 
 function method(){
-  return `<section><div class="wrap"><h2>${T("methodH")}</h2><div class="method"><p>${T("m1")}</p><p>${T("m2")}</p><p>${T("m3")}</p></div></div></section>`;
+  return `<section><div class="wrap"><h2>${T("methodH")}</h2><div class="method"><p>${T("m1")}</p>${SHOW_RATINGS?`<p>${T("m2")}</p>`:""}<p>${T("m3")}</p></div></div></section>`;
 }
 
 function digital(){
@@ -472,17 +482,17 @@ ${AUTH.map(a=>`<div class="dr" role="row"><a class="nm" role="rowheader" href="#
 }
 
 function home(){
-  return `<div class="wrap"><h1>${T("q")}</h1><p class="lede">${T("lede")}</p><p class="upd">${T("upd")}</p>${board()}</div>
-<section><div class="wrap"><h2>${T("scaleH")}</h2>${scale()}</div></section>
-${digital()}<section id="incidents-home"><div class="wrap"><h2>${T("recH")}</h2><div id="inc">${filters()}</div></div></section>${method()}`;
+  return `<div class="wrap"><h1>${T("q")}</h1><p class="lede">${T("lede")}</p><p class="upd">${T("upd")}</p>${SHOW_RATINGS?board():""}</div>
+${SHOW_RATINGS?`<section><div class="wrap"><h2>${T("scaleH")}</h2>${scale()}</div></section>`:""}
+${digital()}<section id="incidents-home"><div class="wrap"><h2>${T("recH")}</h2>${SHOW_RATINGS?"":`<p class="rev">${T("rev")}</p>`}<div id="inc">${filters()}</div></div></section>${method()}`;
 }
 
 function authority(a){
   const [tk,ic]=trend(a);
   return `<div class="wrap"><a class="back" href="#">${T("allA")}</a><h1>${esc(tx(a.n))}</h1>
-${a.end?`<div class="verdict"><div class="big cx">${T("dissLong")}</div><div class="why"><h3>${T("endH")}</h3><p>${esc(tx(a.endWhy))}</p><p class="src">${T("src")}: ${a.endSrc.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(", ")}</p></div></div>`:`<div class="verdict"><div class="big c${a.o}">${esc(tx(RATE[a.o]))}</div><div class="why"><h3>${T("why")}</h3><p>${esc(tx(a.why))}</p><p><span aria-hidden="true">${ic} </span>${T("cTr")}: ${T(tk)}</p><span class="tag">${T("sample")}</span></div></div>`}
-${hist(a)}<h2>${T(a.end?"byValOld":"byVal")}</h2><div class="vals">${a.v.map((r,i)=>`<div class="val"><span class="vn">${esc(tx(VALS[i].f))}</span><span class="steps" aria-hidden="true">${RATE.map((_,j)=>`<i class="${j==r?"c"+j:"o"}"></i>`).join("")}</span><span class="vw">${esc(tx(RATE[r]))}</span></div>`).join("")}</div><p class="dline"><a href="#${a.id}/digital">${T("digA").replace("{n}",DATA.filter(d=>d.a==a.id&&d.dk).length)}</a></p></div>
-<section id="incidents"><div class="wrap"><h2>${T("did")}</h2><div id="inc">${filters(a.id)}</div></div></section>${method()}`;
+${!SHOW_RATINGS&&!a.end?"":a.end?`<div class="verdict"><div class="big cx">${T("dissLong")}</div><div class="why"><h3>${T("endH")}</h3><p>${esc(tx(a.endWhy))}</p><p class="src">${T("src")}: ${a.endSrc.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(", ")}</p></div></div>`:`<div class="verdict"><div class="big c${a.o}">${esc(tx(RATE[a.o]))}</div><div class="why"><h3>${T("why")}</h3><p>${esc(tx(a.why))}</p><p><span aria-hidden="true">${ic} </span>${T("cTr")}: ${T(tk)}</p><span class="tag">${T("sample")}</span></div></div>`}
+${SHOW_RATINGS?`${hist(a)}<h2>${T(a.end?"byValOld":"byVal")}</h2>`:""}<div class="vals"${SHOW_RATINGS?"":" hidden"}>${a.v.map((r,i)=>`<div class="val"><span class="vn">${esc(tx(VALS[i].f))}</span><span class="steps" aria-hidden="true">${RATE.map((_,j)=>`<i class="${j==r?"c"+j:"o"}"></i>`).join("")}</span><span class="vw">${esc(tx(RATE[r]))}</span></div>`).join("")}</div><p class="dline"><a href="#${a.id}/digital">${T("digA").replace("{n}",DATA.filter(d=>d.a==a.id&&d.dk).length)}</a></p></div>
+<section id="incidents"><div class="wrap"><h2>${T("did")}</h2>${SHOW_RATINGS?"":`<p class="rev">${T("rev")}</p>`}<div id="inc">${filters(a.id)}</div></div></section>${method()}`;
 }
 
 function hist(a){
@@ -502,7 +512,7 @@ function about(){
 <div class="safe"><h3>${T("safeH")}</h3><ul><li>${T("safe1")}</li><li>${T("safe2")}</li><li>${T("safe3")}</li></ul></div>
 <p class="todo">${T("chanTodo")}</p>
 <h2>${T("contactH")}</h2><p class="todo">${T("contactTodo")}</p></div>
-<section><div class="wrap"><h2>${T("scaleH")}</h2>${scale()}</div></section>${method()}`;
+${SHOW_RATINGS?`<section><div class="wrap"><h2>${T("scaleH")}</h2>${scale()}</div></section>`:""}${method()}`;
 }
 
 function route(){const [id,v,w]=location.hash.slice(1).split("/");return{id,v,w}}
@@ -511,7 +521,7 @@ function render(){
   const root=document.documentElement;
   root.lang=lang;root.dir=lang=="ckb"?"rtl":"ltr";
   document.title=T("title");
-  $("#brand").textContent=T("title");$("#note").textContent=T("note");$("#foot").textContent=T("foot");
+  $("#brand").textContent=T("title");$("#note").textContent=T("note");$("#noteBar").hidden=!SHOW_RATINGS;$("#foot").textContent=T("foot");
   langs();
   const r=route(),a=cur(),ab=r.id=="about"||r.id=="report";
   $("#nav").setAttribute("aria-label",T("navAbout"));
@@ -565,7 +575,7 @@ function go(){
   if(t)t.scrollIntoView();else scrollTo(0,0);
 }
 addEventListener("hashchange",go);
-window.__kdm={DATA,AUTH,PL,MAP,render,st};
+window.__kdm={DATA,AUTH,PL,MAP,render,st,SHOW_RATINGS};
 go();
 }
 </script>
