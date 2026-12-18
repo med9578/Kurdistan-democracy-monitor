@@ -13,7 +13,14 @@ async function page(w = 1280, scheme = 'light') {
 let [p, errs] = await page();
 const D = await p.evaluate(() => { const m = window.__kdm; const mks = [...document.querySelectorAll('.mk')].map(b => { const ks = b.dataset.pl.split(','); return { key: b.dataset.pl, rs: m.DATA.filter(r => ks.includes(r.pl)) }; }); const one = mks.find(x => x.rs.length == 1), two = mks.find(x => x.rs.length >= 2); return { n: m.DATA.length, places: mks.length, one: one.key, two: two.key, twoN: two.rs.length, oneUid: one.rs[0].uid, krgExp: m.DATA.filter(r => r.a == 'krg' && r.v == 'exp').length, empty: (() => { for (const a of m.AUTH) for (const v of ['exp','asm','ass','ele','law','wmr']) if (!m.DATA.some(r => r.a == a.id && r.v == v)) return [a.id, v]; })() }; });
 const PLACES = D.places;
-ok(await p.locator('.board .row:not(.head)').count() === 6, 'six authority rows');
+const SHOW = await p.evaluate(() => window.__kdm.SHOW_RATINGS);
+const noRatingWords = async () => { const t = await p.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('#incidents-home,#incidents').forEach(e => e.remove()); return m.textContent; }); return !['Open','Narrowed','Obstructed','Repressed','Closed'].some(w => new RegExp('\\b' + w + '\\b').test(t)); };
+if (SHOW) ok(await p.locator('.board .row:not(.head)').count() === 6, 'six authority rows');
+else {
+  ok(await p.locator('.board').count() === 0 && await p.locator('.scale').count() === 0 && await p.locator('#noteBar').isHidden(), 'ratings hidden: no scoreboard, no scale, no notice band');
+  ok(await noRatingWords(), 'home page shows no rating words');
+  ok((await p.locator('#incidents-home .rev').textContent()) === 'Records compiled from published sources; under review.', 'review line under the incidents heading');
+}
 ok(await p.locator('.mk').count() === PLACES && await p.evaluate(() => { const m = window.__kdm, E = m.MAP.ext; const inMap = m.DATA.filter(r => { const q = m.PL[r.pl]; return q.lon >= E.w && q.lon <= E.e && q.lat >= E.s && q.lat <= E.n }).length; return [...document.querySelectorAll('.mk')].reduce((s, b) => s + m.DATA.filter(r => b.dataset.pl.split(',').includes(r.pl)).length, 0) === inMap; }), 'map circles cover all mapped records (' + PLACES + ')');
 ok((await p.locator(`.mk[data-pl="${D.two}"] i`).textContent()) === String(D.twoN), 'place with several records shows its count');
 ok(await p.locator('.rec').count() === D.n, 'list equals records');
@@ -29,12 +36,13 @@ await p.click('#rmpl');
 ok(await p.locator('.rec').count() === D.n, 'removing the place filter restores all');
 const overlaps = await p.evaluate(() => { const ls = [...document.querySelectorAll('.ml:not(.off)')].map(l => l.getBoundingClientRect()); let n = 0; for (let i = 0; i < ls.length; i++) for (let j = i + 1; j < ls.length; j++) { const a = ls[i], c = ls[j]; if (a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) n++; } return n; });
 ok(overlaps === 0, 'no place labels overlap (' + overlaps + ')');
-ok((await p.locator('.vc i').first().textContent()) === '4', 'value squares carry the step number');
+if (SHOW) ok((await p.locator('.vc i').first().textContent()) === '4', 'value squares carry the step number');
 ok(await p.locator('meta[name=description]').count() === 1 && await p.locator('meta[property="og:image"]').count() === 1 && await p.locator('link[rel=icon]').count() === 1, 'description, social image and icon present');
-await p.click('.row:not(.head) >> nth=3 >> .vc >> nth=0');
+if (SHOW) await p.click('.row:not(.head) >> nth=3 >> .vc >> nth=0'); else await p.evaluate(() => { location.hash = 'krg/exp'; });
 await p.waitForTimeout(100);
-ok((await p.locator('h1').textContent()) === 'Kurdistan Regional Government' && await p.locator('.rec').count() === D.krgExp && await p.locator('[data-v="exp"][aria-pressed="true"]').count() === 1, 'clicking KRG x Expression opens its incidents');
-ok(await p.locator('.hist circle').count() === 5, 'year-by-year line has five years');
+ok((await p.locator('h1').textContent()) === 'Kurdistan Regional Government' && await p.locator('.rec').count() === D.krgExp && await p.locator('[data-v="exp"][aria-pressed="true"]').count() === 1, 'KRG x Expression opens its incidents');
+if (SHOW) ok(await p.locator('.hist circle').count() === 5, 'year-by-year line has five years');
+else ok(await p.locator('.hist').count() === 0 && await p.locator('.verdict').count() === 0 && await p.locator('#incidents .rev').count() === 1 && await noRatingWords(), 'authority page shows no rating, verdict or year line');
 await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(100);
 await p.click('.nav a[href="#report"]'); await p.waitForTimeout(100);
 ok(await p.locator('#report').count() === 1 && await p.locator('.todo').count() === 3, 'report page with placeholders for who, channel and contact');
@@ -45,14 +53,13 @@ ok(!(await p.locator('#r-x1').textContent()).includes('undefined') && !(await p.
 await p.evaluate(() => { location.hash = 'krg'; });
 await p.waitForTimeout(100);
 ok((await p.locator('h1').textContent()) === 'Kurdistan Regional Government', 'authority page title');
-ok((await p.locator('.verdict .big').textContent()) === 'Repressed', 'authority overall rating');
-ok(await p.locator('.val').count() === 6, 'six values on authority page');
+if (SHOW) { ok((await p.locator('.verdict .big').textContent()) === 'Repressed', 'authority overall rating'); ok(await p.locator('.val').count() === 6, 'six values on authority page'); }
 // former authority
 await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(150);
-ok(await p.locator('.row[data-href="#aanes"] .ov .cx').count() === 1 && await p.locator('.row[data-href="#aanes"] a.vc').count() === 0, 'AANES row shows Dissolved with no rating links');
+if (SHOW) ok(await p.locator('.row[data-href="#aanes"] .ov .cx').count() === 1 && await p.locator('.row[data-href="#aanes"] a.vc').count() === 0, 'AANES row shows Dissolved with no rating links');
 ok(await p.evaluate(() => window.__kdm.DATA.filter(r => r.a == 'aanes' && r.date > '2026-08-20').length) === 0, 'no AANES records after its integration');
 await p.evaluate(() => { location.hash = 'aanes'; }); await p.waitForTimeout(150);
-ok(await p.locator('.verdict .big.cx').count() === 1 && await p.locator('.hist circle').count() === 4 && (await p.locator('.verdict .src a').count()) >= 1, 'AANES page explains the integration with sources and stops the line at 2025');
+ok(await p.locator('.verdict .big.cx').count() === 1 && (await p.locator('.verdict .src a').count()) >= 1 && await p.locator('.hist circle').count() === (SHOW ? 4 : 0), 'AANES page explains the integration with sources');
 await p.evaluate(() => { location.hash = 'krg'; }); await p.waitForTimeout(150);
 // digital rights layer
 const DG = await p.evaluate(() => { const D = window.__kdm.DATA; const by = (f) => D.filter(f).length;
@@ -78,13 +85,15 @@ await p.evaluate(() => { location.hash = 'krg'; }); await p.waitForTimeout(150);
 ok(errs.length === 0, 'no script errors: ' + errs.join('; '));
 await p.close();
 [p, errs] = await page(1280, 'dark');
-const [c4, surf] = await p.evaluate(() => [getComputedStyle(document.querySelector('.ov .c4')).backgroundColor, getComputedStyle(document.querySelector('.board')).backgroundColor]);
-ok(c4 !== surf && c4 === 'rgb(217, 214, 207)', 'Closed stays visible in dark mode (' + c4 + ')');
+if (SHOW) { const [c4, surf] = await p.evaluate(() => [getComputedStyle(document.querySelector('.ov .c4')).backgroundColor, getComputedStyle(document.querySelector('.board')).backgroundColor]);
+ok(c4 !== surf && c4 === 'rgb(217, 214, 207)', 'Closed stays visible in dark mode (' + c4 + ')'); }
 await p.close();
 [p, errs] = await page(375);
+if (SHOW) {
 ok(await p.locator('.vc .vl').first().isVisible(), 'phone shows a label beside each value square');
 const vlOverlap = await p.evaluate(() => { const r = [...document.querySelectorAll('.row:not(.head)')][0]; const ls = [...r.querySelectorAll('.vl')].map(l => l.getBoundingClientRect()); let n = 0; for (let i = 0; i < ls.length; i++) for (let j = i + 1; j < ls.length; j++) { const a = ls[i], c = ls[j]; if (a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) n++; } return n; });
 ok(vlOverlap === 0, 'phone value labels do not overlap');
+}
 await p.close();
 for (const lang of ['ckb', 'ku', 'tr']) {
   [p, errs] = await page(360);
