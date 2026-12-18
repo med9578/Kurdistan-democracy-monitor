@@ -8,8 +8,11 @@ trial, and women's and minority rights. The scale runs Open, Narrowed, Obstructe
 Repressed, Closed (adapted from the CIVICUS Monitor). Documented incidents are listed and
 plotted by latitude and longitude, without state borders.
 
-**All ratings and records in `index.html` are sample data**, placeholders for testing the
-design. They are not real assessments.
+**Ratings are hidden.** The incident records are real, compiled from published sources in
+December 2026, and still under review (see `data/REVIEW.md`). The Open-to-Closed ratings in
+`AUTH` are samples for testing the design, so the page does not show them: the scoreboard,
+verdicts, year-by-year lines and the notice band are switched off. Once the team has set real
+ratings, change `const SHOW_RATINGS=false;` to `true` in `index.html` to show them again.
 
 ## Files
 - `index.html`: the whole site (data, styles and script in one file). Languages: Kurmancî,
